@@ -1,0 +1,14 @@
+# Square UI elements. The stock theme caps tabs, status bar segments and the hover
+# indicator with rounded powerline glyphs (U+E0B6 / U+E0B4); empty separators and a
+# plain space instead of the caps give hard edges without shifting content.
+
+[tabs]
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[indicator]
+padding = { open = " ", close = " " }
+
+[status]
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }

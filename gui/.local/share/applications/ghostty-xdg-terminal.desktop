@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Ghostty (xdg-terminal)
+Comment=Ghostty for xdg-terminal-exec (Nautilus "Open in Terminal")
+Exec=/snap/bin/ghostty --gtk-single-instance=false
+Icon=/snap/ghostty/current/share/icons/hicolor/512x512/apps/com.mitchellh.ghostty.png
+Categories=System;TerminalEmulator;
+Terminal=false
+NoDisplay=true
+StartupWMClass=com.mitchellh.ghostty
+X-TerminalArgExec=-e
+X-TerminalArgDir=--working-directory=
+X-TerminalArgTitle=--title=
+X-TerminalArgHold=--wait-after-command

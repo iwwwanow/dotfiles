@@ -1,0 +1,100 @@
+{
+    "layer": "top",
+    "height": 24,
+    "spacing": 4, // Gaps between modules (4px)
+
+    "modules-left": ["custom/pomodoro", "custom/wf-recorder", "sway/workspaces", "sway/mode", "sway/window"],
+
+		"modules-center": ["clock"],
+
+    "modules-right": [  "backlight", "custom/cpu-ram", "pulseaudio#vol", "pulseaudio#mic", "bluetooth", "network", "battery", "sway/language" ],
+
+		"custom/pomodoro": {
+				"exec": "~/.local/bin/pomodoro-timer",
+				"interval": 1,
+				"return-type": "json",
+				"on-click": "~/.local/bin/pomodoro-timer toggle",
+				"tooltip": false,
+		},
+
+		"custom/wf-recorder": {
+				"exec": "~/.config/waybar/scripts/recorder-icon-processor.mjs",
+				"on-click": "~/.config/waybar/scripts/recorder-kill.mjs",
+				"return-type": "json",
+				"restart-interval": 1,
+			},
+
+    "clock": {
+				// "interval": "1",
+				"timezone": "Europe/Moscow",
+        "format": "{:L%H:%M / %d.%m.%Y}",
+        // "tooltip-format": "{calendar}",
+    },
+
+    "backlight": {
+        "format": "BL:{percent}%",
+    },
+
+		"custom/cpu-ram": {
+				"exec": "~/.config/waybar/scripts/cpu-ram.sh",
+				"on-click": "ghostty --class=app.tui.popup -e btop",
+				"on-click-right": "~/.config/waybar/scripts/cpu-ram.sh toggle",
+				"interval": 2,
+				"signal": 8,
+				"return-type": "json",
+		},
+
+    "battery": {
+        "states": {
+						"full": 100,
+            "good": 95,
+            "warning": 15,
+            "critical": 5
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\udb80\udc84 {capacity}%",
+        "format-alt": "{time} {icon}",
+        // "format-good": "", // An empty format will hide the module
+        "format-full": "",
+        "format-icons": ["\udb80\udc83", "\udb80\udc7a", "\udb80\udc7b", "\udb80\udc7c", "\udb80\udc7d", "\udb80\udc7e", "\udb80\udc7f", "\udb80\udc80", "\udb80\udc81", "\udb80\udc82", "\udb80\udc79"]
+    },
+
+    "network": {
+			"format-wifi": "WL:{signalStrength}%",
+			"format-ethernet": "ETH",
+			"format-disconnected": "WL:off",
+			"on-click": "ghostty --class=app.tui.popup -e impala",
+    },
+
+		"bluetooth": {
+			"format": "",
+			"format-connected": "{device_alias}",
+			"tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+			"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+			"on-click": "ghostty --class=app.tui.popup -e bluetui",
+},
+
+    "pulseaudio#vol": {
+        "format": "VOL:{volume}%",
+				"format-muted": "VOL",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+        },
+        "on-click": "ghostty --class=app.tui.popup -e wiremix",
+        "scroll-step": 4,
+		},
+
+    "pulseaudio#mic": {
+        "format": "MIC{format_source}",
+				"format-source": ":{volume}%",
+        "format-source-muted": "",
+						"on-click": "ghostty --class=app.tui.popup -e wiremix",
+            "on-scroll-up": "pactl set-source-volume 1 +4%",
+            "on-scroll-down": "pactl set-source-volume 1 -4%"
+		},
+}

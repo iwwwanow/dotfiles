@@ -1,0 +1,36 @@
+	# цвета — тема uiu (github.com/iwwwanow/uiu, bootstrap шаг 12): uiu.conf — симлинк на
+	# ~/.local/share/uiu/tofi/uiu.conf. Без uiu tofi пишет ошибку и берёт свои цвета.
+	# Hex здесь не пишем; опции ниже include перекрыли бы тему.
+	include = uiu.conf
+
+	font = "cormorant"
+	font-size = 24
+	##font-features="ss07"
+
+	# выбранная строка — светлой плашкой, как активная вкладка zellij
+	selection-background-padding = 0, 8
+
+	width = 1280
+	height = 720
+
+	outline-width = 0
+	# рамка — как у плавающих окон nvim
+	border-width = 1
+
+	# Padding between borders and text. Can be pixels or a percentage.
+	padding-top = 8
+	padding-bottom = 8
+	padding-left = 16
+	padding-right = 16
+
+	hide-cursor = true
+
+	history = true
+
+	fuzzy-match = true
+	auto-accept-single = true
+### Inclusion
+#
+	# Configs can be split between multiple files, and then included
+	# within each other.
+	# include = /path/to/config

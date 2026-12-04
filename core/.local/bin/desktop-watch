@@ -1,0 +1,39 @@
+#!/bin/bash
+# Polls `desktop-dev-ports` and adds an SSH port-forward for each new port to the
+# already-open `desktop` ControlMaster (via `ssh -O forward`), so dev
+# servers started *after* connecting are reachable at localhost:PORT too.
+#
+# Started in the background by the `desktop` zsh function; killed when that
+# function's ssh session ends.
+#
+# Polling (rather than docker events) is deliberate: `desktop-dev-ports` also
+# catches non-docker dev servers on loopback (see that script), which have no
+# event stream to listen to.
+
+set -u
+
+declare -A done
+
+forward_port() {
+	local port="$1"
+
+	[[ -n ${done[$port]+x} ]] && return
+	done[$port]=1
+
+	if nc -z localhost "$port" 2>/dev/null; then
+		echo "desktop-watch: port $port already in use locally, skipping" >&2
+		return
+	fi
+
+	if ssh -O forward -L "${port}:localhost:${port}" desktop 2>/dev/null; then
+		echo "desktop-watch: forwarded port $port" >&2
+	fi
+}
+
+while true; do
+	ports=$(desktop-dev-ports 2>/dev/null)
+	for p in $ports; do
+		forward_port "$p"
+	done
+	sleep 5
+done

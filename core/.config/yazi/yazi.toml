@@ -1,0 +1,7 @@
+# Text files: yazi's default opener runs $EDITOR, with a fallback to `vi`, which is
+# not installed here. GUI launches (sway → ghostty → yazi) don't see the shell's
+# EDITOR, so fall back to nvim explicitly instead of relying on the environment.
+[opener]
+edit = [
+	{ run = "${EDITOR:-nvim} %s", desc = "$EDITOR", for = "unix", block = true },
+]

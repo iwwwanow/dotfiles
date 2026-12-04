@@ -1,0 +1,14 @@
+/* Запасной стиль waybar, когда темы uiu нет (scripts/launch.sh): цвета — из
+   темы GTK, здесь только шрифт и отступы. Основной стиль — style.css. */
+* {
+  font-family: "IosevkaTermSS 14 Nerd Font", monospace;
+  font-size: 16px; /* × scale 1.25 = 20 устройственных px, как ghostty 12pt */
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+#workspaces button,
+label.module {
+  padding: 0 6px;
+}

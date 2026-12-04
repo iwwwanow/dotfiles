@@ -1,0 +1,33 @@
+#!/bin/bash
+# Swaps the whole current workspace (all windows, incl. floating) with the next
+# workspace number: this workspace's windows move to the next slot, and whatever
+# was on the next slot moves back into this one. Unlike move-to-next-workspace.sh
+# (relocates only the focused container), this relocates every window on both
+# workspaces, so the two workspaces effectively swap places.
+
+get_leaves() {
+    local ws=$1
+    swaymsg -t get_tree | jq -r --argjson ws "$ws" '
+        def leaves: if (.nodes == [] and .floating_nodes == []) then [.]
+            else (((.nodes // []) + (.floating_nodes // [])) | map(leaves) | add) end;
+        ([.. | objects | select(.type == "workspace" and .num == $ws)] | first) as $w
+        | if $w == null then [] else ($w | leaves | map(.id)) end
+        | .[]
+    '
+}
+
+current_workspace=$(swaymsg -t get_workspaces | jq '.[] | select(.focused == true) | .num')
+new_workspace=$((current_workspace + 1))
+
+mapfile -t src_ids < <(get_leaves "$current_workspace")
+mapfile -t dst_ids < <(get_leaves "$new_workspace")
+
+for id in "${src_ids[@]}"; do
+    swaymsg "[con_id=$id] move container to workspace number $new_workspace"
+done
+
+for id in "${dst_ids[@]}"; do
+    swaymsg "[con_id=$id] move container to workspace number $current_workspace"
+done
+
+swaymsg workspace number "$new_workspace"

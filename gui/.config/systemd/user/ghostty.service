@@ -1,0 +1,20 @@
+[Unit]
+# Warm Ghostty instance started with the graphical session, no window.
+# A plain `ghostty` (sway $mod+Return, GNOME launcher) then opens a window in
+# this process over D-Bus instead of paying GTK/GL init on every launch.
+# Launches with CLI args (--class=app.tui.*) still start their own process.
+# Based on the snap's share/systemd/user/app-com.mitchellh.ghostty.service.
+Description=Ghostty (background instance)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=com.mitchellh.ghostty
+# quit-after-last-window-closed=false only here: in config it would also keep
+# popup instances alive forever
+ExecStart=/snap/bin/ghostty --gtk-single-instance=true --initial-window=false --quit-after-last-window-closed=false
+ExecReload=/bin/kill -USR2 $MAINPID
+
+[Install]
+WantedBy=graphical-session.target

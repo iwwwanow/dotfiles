@@ -1,0 +1,15 @@
+[Unit]
+Description=Gracefully stop zellij sessions on shutdown/logout
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+# Pane shells are interactive zsh and ignore SIGTERM, so systemd otherwise
+# waits the full DefaultTimeoutStopSec before SIGKILLing the ghostty scope.
+# kill-all-sessions makes the servers exit and pane ptys hang up in ~0.2s.
+ExecStop=/usr/bin/zellij kill-all-sessions --yes
+TimeoutStopSec=5
+
+[Install]
+WantedBy=default.target

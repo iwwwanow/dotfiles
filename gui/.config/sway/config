@@ -1,0 +1,8 @@
+include /etc/sway/config.d/*
+
+include ~/.config/sway/configs/index.conf
+include ~/.config/sway/keymaps/index.conf
+include ~/.config/sway/styles/index.conf
+
+# через обёртку: без темы uiu waybar стартует с запасным стилем
+exec ~/.config/waybar/scripts/launch.sh

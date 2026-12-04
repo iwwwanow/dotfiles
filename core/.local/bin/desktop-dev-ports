@@ -1,0 +1,36 @@
+#!/bin/bash
+# Print the TCP ports that the `desktop` zsh function should SSH-forward from
+# `desktop`, one per line, sorted and unique.
+#
+# Two sources:
+#   1. Every port docker publishes — on ANY bind address (0.0.0.0 / 127.0.0.1 / [::]).
+#   2. Loopback-bound (127.0.0.1 / [::1]) ports owned by a dev-server process
+#      (see DEV_PROCS below). These are the servers Tailscale cannot reach
+#      (they don't listen on the tailscale0 interface), e.g. a `bun` dev server
+#      that auto-shifted 5173 -> 5174 when 5173 was taken.
+#
+# Wildcard (0.0.0.0 / [::]) non-docker ports are intentionally excluded: they
+# are reachable directly over Tailscale at http://desktop:PORT, and
+# forwarding them would reserve local ports (and risk clashes). Keeping the
+# process allowlist narrow also keeps syncthing/chrome/tor/cups etc. out.
+#
+# Standalone bash (no zsh) so both the `desktop` zsh function and the
+# `desktop-watch` bash script can call it.
+
+set -u
+
+# Dev-server binaries, matched against the exact process name `ss -tlnp` shows
+# in `users:(("NAME"` (the closing quote is part of the match, so `go` does not
+# catch `google-chrome`). Extend this list when a new dev-server stack appears.
+DEV_PROCS='bun|node|deno|tsx|ts-node|next-server|nuxt|vite|astro|uvicorn|gunicorn|flask|django|python|uwsgi|php|cargo|go|bunx'
+
+{
+	# 1) docker-published ports, any bind address.
+	ssh desktop "docker ps --format '{{.Ports}}'" 2>/dev/null \
+		| grep -oP '(?:0\.0\.0\.0|127\.0\.0\.1|\[::\]|::):\K[0-9]+(?=->)'
+
+	# 2) loopback-bound dev-server ports.
+	ssh desktop "ss -H -tlnp" 2>/dev/null \
+		| grep -E 'users:\(\("('"$DEV_PROCS"')"' \
+		| grep -oP '(127\.0\.0\.1|\[::1\]):\K[0-9]+'
+} | sort -un

@@ -1,0 +1,6 @@
+# nvim plugin artifacts and machine-local caches
+**/.config/nvim/plugin
+**/.local/share/fonts/*
+**/.config/coc/**
+!**/.config/coc/extensions/
+!**/.config/coc/extensions/package.json

@@ -1,0 +1,179 @@
+/* Цвета — тема uiu (github.com/iwwwanow/uiu): роли как @uiu_*, ставит
+   scripts/install.sh в ~/.local/share/uiu/. Hex здесь не пишем.
+   Путь относительный: GTK считает его от ~/.config/waybar/ (там, где лежит
+   ссылка stow), а не от файла в dotfiles.
+   ВАЖНО: без этого файла GTK не загрузит style.css целиком. Поэтому waybar
+   запускается через scripts/launch.sh: без uiu — со style-fallback.css.
+   Ставит uiu bootstrap dotfiles, шаг 12. */
+@import url("../../.local/share/uiu/waybar/colors.css");
+
+* {
+  font-family: "IosevkaTermSS 14 Nerd Font";
+  /* база — ghostty 12pt: при 96 dpi и scale 1.25 eDP-1 это 20 устройственных px.
+     GTK масштабирует так же, поэтому 16px CSS × 1.25 = 20px, как в терминале */
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+/* бар — уровень chrome: обычный текст приглушён, активное — strong,
+   неактивное — faint, состояния — цветами состояний */
+window#waybar {
+  background-color: @uiu_surface_chrome;
+  color: @uiu_text_muted;
+}
+
+/* tooltip — overlay, с рамкой как у плавающих окон nvim.
+   padding — как у dunst (dunstrc: padding 4 / horizontal_padding 8): отступ от
+   текста до рамки 1px уведомлений; без него текст лежит прямо на рамке. */
+tooltip {
+  background-color: @uiu_surface_overlay;
+  border: 1px solid @uiu_border_strong;
+  border-radius: 0;
+  padding: 4px 8px;
+}
+
+tooltip, tooltip *, tooltip label {
+  background-color: @uiu_surface_overlay;
+  color: @uiu_text;
+  font-family: "IosevkaTermSS 14 Nerd Font";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#workspaces button {
+  padding: 0 2px;
+  color: @uiu_text_faint;
+}
+
+#workspaces button:hover {
+  color: @uiu_text_strong;
+  background: @uiu_surface_chrome_hover;
+}
+
+#workspaces button.focused {
+  color: @uiu_text_strong;
+  background-color: @uiu_surface_chrome_hover;
+}
+
+#pulseaudio,
+#network,
+#bluetooth,
+#backlight,
+#battery,
+#clock,
+#language,
+#custom-cpu-ram,
+#custom-wf-recorder,
+#custom-timew,
+#custom-pomodoro {
+  padding: 0 6px;
+  color: @uiu_text_muted;
+  background-color: @uiu_surface_chrome;
+}
+
+#window,
+#workspaces {
+  margin: 0 4px 0 0;
+}
+
+#clock {
+  color: @uiu_text_strong;
+}
+
+#custom-timew {
+  margin: 0;
+}
+
+/* «включено» — блок на фоне base, как активный таб zellij */
+#custom-timew.active,
+#custom-pomodoro.active {
+  color: @uiu_text_strong;
+  background-color: @uiu_surface_base;
+}
+
+#custom-pomodoro.overtime {
+  color: @uiu_text_on_accent;
+  /* background-color: @uiu_state_error; */
+  background-color: @uiu_ansi_bright_red;
+}
+
+#battery.charging {
+  color: @uiu_state_added;
+  /* was: @uiu_ansi_bright_green (too bright, reverted) */
+}
+#battery.full.charging {
+  color: @uiu_state_added;
+  /* was: @uiu_ansi_bright_green (too bright, reverted) */
+  background-color: @uiu_surface_base;
+}
+#battery.warning:not(.charging) {
+  color: @uiu_state_warning;
+  background-color: @uiu_state_warning_bg;
+}
+/* критический заряд — инверсия: белым по красному, чтобы бросалось в глаза */
+#battery.critical:not(.charging) {
+  color: @uiu_text_on_accent;
+  /* background-color: @uiu_state_error; */
+  background-color: @uiu_ansi_bright_red;
+}
+
+#network,
+#network.disabled {
+  color: @uiu_text_faint;
+}
+
+#network.wifi,
+#network.linked,
+#network.ethernet {
+  color: @uiu_state_added;
+  /* was: @uiu_ansi_bright_green (too bright, reverted) */
+}
+
+#network.disconnected,
+#network.disconnected.linked {
+  /* color: @uiu_state_error; */
+  color: @uiu_ansi_bright_red;
+}
+
+#bluetooth.on {
+  color: @uiu_text_strong;
+}
+#bluetooth.off {
+  color: @uiu_text_faint;
+}
+#bluetooth.connected {
+  color: @uiu_state_info;
+  background-color: @uiu_surface_base;
+}
+
+#pulseaudio {
+  color: @uiu_text_strong;
+}
+#pulseaudio.mic {
+  color: @uiu_state_warning;
+}
+#pulseaudio.vol.bluetooth {
+  color: @uiu_state_info;
+  background-color: @uiu_surface_base;
+}
+#pulseaudio.vol.muted,
+#pulseaudio.mic.source-muted {
+  color: @uiu_text_faint;
+  background-color: @uiu_surface_chrome;
+}
+
+#language {
+  color: @uiu_text_faint;
+}
+#language.ru {
+  color: @uiu_text_strong;
+}

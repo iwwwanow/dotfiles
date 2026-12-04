@@ -1,0 +1,76 @@
+# swaylock — экран блокировки. Цвета — роли uiu (light), значения в rrggbb:
+#   surface_base #ffffff, surface_overlay #f8f8f8, border_subtle #e0e0e0,
+#   border_strong #535353, text #292929, text_muted #535353,
+#   accent_interactive #009bff, state_error #bc0001 (+_bg #fee9e5),
+#   state_warning #8d5402 (+_bg #ffebd8).
+# Логика как у панели и полей uiu: круг в покое — overlay с 1px border_strong,
+# при вводе — как активное поле (surface_base + accent), ошибка — state_error.
+# border_subtle в покое не годится: на белой подложке кольцо 1px не видно.
+
+# подложка — рабочая поверхность, как window локера
+color=ffffff
+
+font=IosevkaTermSS 14 Nerd Font
+font-size=28
+
+# геометрия индикатора; idle-visible — кольцо на месте всегда, а не только по Enter.
+# thickness 8: при 1px в кольце не видно подсветки нажатий (в дефолтной теме это были
+# жёлтые сегменты при thickness 10), а зазор до рамки языка = thickness/2
+# (render.c: рамка языка рисуется на y = buffer_diameter, край кольца на 0.5t выше).
+indicator-radius=100
+indicator-thickness=8
+indicator-idle-visible
+
+# покой — панель: overlay внутри, светлое кольцо (text_faint 7a7a7a тоже тёмное,
+# берём text_disabled a4a4a4; border_subtle e0e0e0 на белом уже не виден)
+inside-color=f8f8f8
+ring-color=a4a4a4
+text-color=535353
+
+# ввод — активное поле
+inside-ver-color=ffffff
+ring-ver-color=009bff
+text-ver-color=292929
+
+# ошибка
+inside-wrong-color=fee9e5
+ring-wrong-color=bc0001
+text-wrong-color=bc0001
+
+# Caps Lock
+inside-caps-lock-color=ffebd8
+ring-caps-lock-color=8d5402
+text-caps-lock-color=8d5402
+
+# очистка (Backspace с зажатием)
+inside-clear-color=ffffff
+ring-clear-color=535353
+text-clear-color=292929
+
+# разделители сегментов — цвет подложки, чтобы читались как зазоры
+separator-color=ffffff
+# Края кольца (line-*) в дефолте чёрные, 2px, и залезают внутрь полосы — из-за них
+# оранжевая подсветка нажатия выглядит уже кольца. Делаем их прозрачными:
+# по render.c подсветка рисуется той же толщиной, что кольцо, так что шире полосы
+# её не сделать, но полосу она теперь заполняет целиком.
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+line-caps-lock-color=00000000
+
+# подсветка нажатий: жёлтый uiu (ansi bright yellow), как дефолтный ffff00, но в палитре
+key-hl-color=ff9b00
+bs-hl-color=bc0001
+caps-lock-key-hl-color=8d5402
+caps-lock-bs-hl-color=bc0001
+
+# раскладка — как chrome-полоса uiu
+layout-bg-color=ebebeb
+layout-border-color=e0e0e0
+layout-text-color=535353
+
+# поведение: раскладка, счётчик неудач, пустой пароль не проверяем
+show-keyboard-layout
+show-failed-attempts
+ignore-empty-password
