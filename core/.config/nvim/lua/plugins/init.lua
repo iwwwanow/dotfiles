@@ -187,10 +187,11 @@ return {
 					lua = { "stylua" },
 					markdown = { "prettier" },
 				},
-				format_on_save = {
-					timeout_ms = 5000,
-					lsp_fallback = false,
-				},
+				-- LSP форматирует только filetype без форматтера в conform:
+				-- svelte идёт через svelte-language-server (свой prettier + plugin-svelte)
+				format_on_save = function()
+					return { timeout_ms = 5000, lsp_format = "fallback" }
+				end,
 			})
 		end,
 	},

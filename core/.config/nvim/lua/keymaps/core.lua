@@ -9,12 +9,7 @@ im("<leader>td", "TODO ", "Insert TODO")
 m("<leader>fx", "iFIX ", "Insert FIX")
 im("<leader>fx", "FIX ", "Insert FIX")
 
-m("<leader>in", "iINFO ", "Insert INFO")
-im("<leader>in", "INFO ", "Insert INFO")
-
--- vim.api.nvim_set_keymap('n', '<leader>td', 'iTODO <Esc>', { noremap = true, silent = true })
--- vim.api.nvim_set_keymap('n', '<leader>fx', 'iFIX <Esc>', { noremap = true, silent = true })
--- vim.api.nvim_set_keymap('n', '<leader>in', 'iINFO <Esc>', { noremap = true, silent = true })
+m("<leader>in", "<cmd>TodoTelescope<cr>", "Todo list")
 
 m("<C-y>", "\"ay", "Yank to register a")
 m("<C-p>", "\"ap", "Paste from register a")

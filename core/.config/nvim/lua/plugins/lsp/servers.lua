@@ -10,7 +10,18 @@ M = {
 		},
 	},
 	ts_ls = {},
-	svelte = {},
+	svelte = {
+		settings = {
+			svelte = {
+				plugin = {
+					svelte = {
+						-- файлы проектов свёрстаны под ~120 колонок, а не под 80
+						format = { config = { printWidth = 120 } },
+					},
+				},
+			},
+		},
+	},
 	html = {},
 	cssls = {},
 	jsonls = {},
