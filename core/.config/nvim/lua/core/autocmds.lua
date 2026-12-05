@@ -1,5 +1,17 @@
 local cmd = require("core/utils").cmd
 
+-- svelte-language-server берёт отступы из клиента (insertSpaces/tabSize, т.е.
+-- 'expandtab'/'shiftwidth'), поэтому без этого prettier внутри LSP пишет табы
+-- шириной 4. Файлы проектов свёрстаны двумя пробелами
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "svelte",
+	callback = function()
+		vim.opt_local.expandtab = true
+		vim.opt_local.shiftwidth = 2
+		vim.opt_local.tabstop = 2
+	end,
+})
+
 cmd([[autocmd TermOpen * startinsert]])
 cmd([[autocmd BufEnter * set fo-=c fo-=r fo-=o]])
 
