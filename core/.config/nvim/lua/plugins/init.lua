@@ -91,7 +91,6 @@ return {
 				{ "<leader>g", group = "LSP goto / hover" },
 				{ "<leader>c", group = "code" },
 				{ "<leader>t", group = "TODO" },
-				{ "<leader>i", group = "INFO" },
 				{ "<leader>v", group = "git (gitsigns)" },
 				{ "<leader>m", group = "multicursor" },
 			},
