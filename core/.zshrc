@@ -2,18 +2,28 @@ export ZSH="$HOME/.oh-my-zsh"
 export GPG_TTY=$(tty)
 
 # persistent ssh-agent (systemd user unit, socket-activated, shared across all shells).
-# Only when nothing usable is set: a forwarded agent (ssh -A) and the desktop session's
-# gcr agent are kept. Plain ssh sessions on the desktop get no SSH_AUTH_SOCK otherwise.
+# A forwarded agent (ssh -A) and a live session agent are kept; a socket file left behind by a
+# dead agent is not — ssh would hang on it (gcr-ssh-agent after a restart). Plain ssh sessions
+# on the desktop get no SSH_AUTH_SOCK otherwise.
 # Socket name: Arch — ssh-agent.socket, Ubuntu — openssh_agent; gcr as the last resort.
-if [ ! -S "${SSH_AUTH_SOCK:-}" ]; then
+# ssh-add -l exit: 0 — keys listed, 1 — agent alive but empty, 2 — cannot connect
+_ssh_agent_ok() {
+    [ -S "$1" ] || return 1
+    SSH_AUTH_SOCK="$1" ssh-add -l >/dev/null 2>&1
+    (( $? != 2 ))
+}
+
+if ! _ssh_agent_ok "${SSH_AUTH_SOCK:-}"; then
+    unset SSH_AUTH_SOCK
     for _sock in "$XDG_RUNTIME_DIR/ssh-agent.socket" "$XDG_RUNTIME_DIR/openssh_agent" "$XDG_RUNTIME_DIR/gcr/ssh"; do
-        if [ -S "$_sock" ]; then
+        if _ssh_agent_ok "$_sock"; then
             export SSH_AUTH_SOCK="$_sock"
             break
         fi
     done
     unset _sock
 fi
+unfunction _ssh_agent_ok
 
 # ZSH_THEME must be empty when using an external prompt (Pure)
 ZSH_THEME=""
