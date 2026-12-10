@@ -210,4 +210,4 @@ button {
   -gtk-icon-effect: highlight;
 }
 
-#system { background: #ff0000; }
+#system > * { margin: 0 12px; }
