@@ -42,12 +42,17 @@ fi
 [[ $layout_now == tabbed ]] && tabbed_state=" · current" || tabbed_state=""
 [[ $layout_now == stacking ]] && stacking_state=" · current" || stacking_state=""
 
+# Floating zellij window (planning п. 57): off = no window, hidden = in scratchpad.
+scratch_state=" · $(jq -r --arg id app.tui.zellij-floating \
+    '[.. | objects | select(.app_id? == $id)] | first | if . == null then "off" elif .visible then "shown" else "hidden" end' <<<"$tree")"
+
 choice=$(printf '%s\n' \
     "window: fullscreen${win_full}" \
     "window: float${win_float}" \
     "window: close" \
     "layout: tabbed${tabbed_state}" \
     "layout: stacking${stacking_state}" \
+    "scratchpad: zellij${scratch_state}" \
     "network: vpn${vpn_state}" \
     "network: tailscale${ts_state}" \
     "network: ssh desktop" \
