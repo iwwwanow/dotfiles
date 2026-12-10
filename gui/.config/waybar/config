@@ -7,13 +7,13 @@
 
 		"modules-center": ["clock"],
 
-    "modules-right": [ "group/system", "custom/quick-actions" ],
+    "modules-right": [ "group/system", "battery", "custom/quick-actions" ],
 
     // Правая часть бара — один блок «system»: модули внутри группы стоят без
     // bar.spacing, порядок задаётся здесь. Трей — крайним слева (planning п. 55).
     "group/system": {
         "orientation": "horizontal",
-        "modules": ["tray", "backlight", "custom/cpu-ram", "pulseaudio#vol", "pulseaudio#mic", "bluetooth", "network", "battery", "sway/language"],
+        "modules": ["tray", "backlight", "custom/cpu-ram", "pulseaudio#vol", "pulseaudio#mic", "bluetooth", "network", "sway/language"],
     },
 
 		"custom/pomodoro": {

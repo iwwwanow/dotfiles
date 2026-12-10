@@ -8,10 +8,10 @@
   border-radius: 0;
 }
 
-/* Внутри group/system промежуток задают только паддинги (у группы своего
-   spacing нет): 8+8 = 16px, как прежние spacing 4 + padding 6 + 6. */
+/* Внутри group/system промежуток задают только паддинги: 4+4 = 8px
+   (спейсинга у группы нет), между модулями бара — 4 + 8 + 4 = 16px. */
 #workspaces button,
 label.module,
 #tray {
-  padding: 0 8px;
+  padding: 0 4px;
 }
