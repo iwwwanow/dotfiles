@@ -55,7 +55,7 @@ button {
    ещё темнее, urgent — чёрный. */
 #workspaces button {
   padding: 0 2px;
-  color: @uiu_text_disabled;
+  color: @uiu_marker_whitespace;
 }
 
 #workspaces button.empty {
@@ -67,7 +67,7 @@ button {
 }
 
 #workspaces button.focused {
-  color: @uiu_text_faint;
+  color: @uiu_text_disabled;
 }
 
 #workspaces button.urgent {
