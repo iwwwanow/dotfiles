@@ -49,26 +49,28 @@ button {
   box-shadow: none;
 }
 
+/* Квадраты воркспейсов — заливка, не обводка; статус читается только цветом
+   (форма одна, глиф ⬛ задан в config). Роли uiu по возрастанию контраста:
+   пустой — почти невидимый, с окнами — серый, активный — темнее, urgent — чёрный. */
 #workspaces button {
   padding: 0 2px;
-  color: @uiu_text_faint;
-}
-
-/* Занятость воркспейса читается только контрастом — форма у всех одна (□),
-   отдельного символа для «пусто» waybar не умеет (см. config, п. 59).
-   Empty объявлен до :hover/.focused, чтобы фокус оставался сильным. */
-#workspaces button.empty {
   color: @uiu_text_disabled;
 }
 
+#workspaces button.empty {
+  color: @uiu_marker_whitespace;
+}
+
 #workspaces button:hover {
-  color: @uiu_text_strong;
-  background: @uiu_surface_chrome_hover;
+  color: @uiu_text_muted;
 }
 
 #workspaces button.focused {
+  color: @uiu_text_muted;
+}
+
+#workspaces button.urgent {
   color: @uiu_text_strong;
-  background-color: @uiu_surface_chrome_hover;
 }
 
 /* Отступы задаются только паддингами модулей 0 6px + bar.spacing:

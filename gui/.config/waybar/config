@@ -39,16 +39,15 @@
     },
 
     // Workspaces without numbers: seven slots, always drawn (planning item 59).
-    // Glyphs — U+25FB/25FC geometric squares; "!" is sway's urgent flag, which
-    // for Wayland clients comes from a denied xdg-activation request.
-    // "empty" (no windows) has no icon key in waybar 0.16 — it only gets the
-    // CSS class of the same name in style.css.
+    // One glyph for every state — filled square U+2B1B; состояние читается
+    // только цветом из style.css. "empty" (no windows) has no icon key in
+    // waybar 0.16 — it only gets the CSS class of the same name.
     "sway/workspaces": {
         "format": "{icon}",
         "format-icons": {
-            "default": "◻",
-            "focused": "◼",
-            "urgent": "!",
+            "default": "⬛",
+            "focused": "⬛",
+            "urgent": "⬛",
         },
         "persistent-workspaces": {
             "1": [], "2": [], "3": [], "4": [],
