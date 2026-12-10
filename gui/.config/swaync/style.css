@@ -6,8 +6,3 @@
    Без uiu GTK ругается на импорт, дальше работает встроенный стиль swaync.
    Ставит uiu bootstrap dotfiles, шаг 12. */
 @import url("../../.local/share/uiu/swaync/style.css");
-
-/* TEMP probe */
-.notification.critical { background: lime; }
-.notification-group.critical { background: orange; }
-.notification-row.critical { background: blue; }
