@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# One hidden zellij window on `$mod+f` (planning п. 57).
+#
+# The window is a plain Ghostty with class `app.tui.zellij-floating`; the zellij
+# session inside is named `floating` and gets layouts/floating.kdl (tabs
+# `scratchpad` and `tmp`) on first creation. Sway keeps the window in its
+# scratchpad, so the key only shows/hides it; the session itself outlives the
+# window and is reattached when the window is recreated.
+#
+# Subcommands:
+#   (none)     toggle: no window -> create and show, hidden -> show, shown -> hide
+#   --attach   create or attach the `floating` session; runs inside the Ghostty
+#              window this script spawns
+#   --create   spawn the window without showing it (sway `exec` at login)
+#
+# `zellij attach` has no --layout, hence the create/attach split: the layout is
+# only used when the session does not exist yet.
+
+set -uo pipefail
+
+APP_ID="app.tui.zellij-floating"
+SESSION="floating"
+LAYOUT="floating"
+
+# $0 may still carry the ~ sway puts into `exec` lines.
+SELF=$0
+case "$SELF" in
+    "~"/*) SELF="$HOME/${SELF#\~/}" ;;
+esac
+if command -v realpath >/dev/null; then
+    SELF=$(realpath -- "$SELF" 2>/dev/null || printf '%s' "$SELF")
+fi
+
+die() {
+    printf '%s\n' "$*" >&2
+    exit 1
+}
+
+# A killed session (logout) stays in `zellij list-sessions` as EXITED and
+# `-s ... -n ...` refuses to create over it, so attach is the resurrect path.
+zellij_attach() {
+    if zellij list-sessions --short 2>/dev/null | grep -qx "$SESSION"; then
+        exec zellij attach "$SESSION"
+    fi
+    exec zellij -s "$SESSION" -n "$LAYOUT"
+}
+
+# Ghostty keeps this class as the Wayland app_id (and as wm_class under GNOME);
+# CLI arguments always start a separate process, decorations stay off (config).
+spawn_window() {
+    if command -v setsid >/dev/null; then
+        setsid ghostty --class="$APP_ID" -e "$SELF" --attach >/dev/null 2>&1 &
+    else
+        ghostty --class="$APP_ID" -e "$SELF" --attach >/dev/null 2>&1 &
+    fi
+}
+
+# echoes one of absent | hidden | shown
+window_state() {
+    local tree visible
+    tree=$(swaymsg -t get_tree 2>/dev/null) || { echo absent; return; }
+    visible=$(jq -r --arg id "$APP_ID" \
+        '[.. | objects | select(.app_id? == $id)] | first | .visible' <<<"$tree")
+    case "$visible" in
+        true) echo shown ;;
+        false) echo hidden ;;
+        *) echo absent ;;
+    esac
+}
+
+sway_toggle() {
+    local state i
+    state=$(window_state)
+    if [[ $state == absent ]]; then
+        spawn_window
+        # for_window has already moved the new window to the scratchpad by the
+        # time it appears in the tree, so the first press also "shows" it once.
+        for i in {1..50}; do
+            sleep 0.1
+            state=$(window_state)
+            [[ $state == absent ]] || break
+        done
+        [[ $state == absent ]] && die "zellij-floating: window did not appear"
+    fi
+    if [[ $state == hidden ]]; then
+        swaymsg "[app_id=\"$APP_ID\"] scratchpad show"
+    else
+        # Hides from any workspace and any focus; the criteria form of
+        # `scratchpad show` only hides when the focused workspace matches.
+        swaymsg "[app_id=\"$APP_ID\"] move scratchpad"
+    fi
+}
+
+case "${1:-}" in
+    --attach) zellij_attach ;;
+    --create)
+        [[ $(window_state) == absent ]] && spawn_window
+        exit 0
+        ;;
+    "") ;;
+    *) die "usage: ${0##*/} [--attach|--create]" ;;
+esac
+
+# GNOME needs its own branch (window-calls: minimize/unminimize) - planning п. 67.
+[[ -n ${SWAYSOCK:-} ]] || die "zellij-floating: only sway is implemented yet (GNOME - planning п. 67)"
+sway_toggle
