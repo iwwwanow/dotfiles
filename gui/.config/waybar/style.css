@@ -71,9 +71,10 @@ button {
   background-color: @uiu_surface_chrome_hover;
 }
 
-/* Паддинг 8 у модулей group/system: промежуток внутри группы задаётся только
-   ими (своего spacing у группы нет, GTK-селекторы `#system > *` не приживаются),
-   8+8 = 16px — те же, что прежние spacing 4 + padding 6 + 6. */
+/* Отступы задаются только паддингами модулей 0 4px + bar.spacing:
+   внутри group/system spacing 0 → 4+4 = 8px, между любыми модулями в баре
+   (и группу с соседями) 4 + 8 + 4 = 16px. Своего spacing у группы нет,
+   GTK-селектор `#system > *` не матчится — поэтому паддинги, а не margin. */
 #pulseaudio,
 #network,
 #bluetooth,
@@ -82,19 +83,17 @@ button {
 #clock,
 #language,
 #tray,
+#window,
+#workspaces,
+#mode,
 #custom-cpu-ram,
 #custom-wf-recorder,
 #custom-timew,
 #custom-pomodoro,
 #custom-quick-actions {
-  padding: 0 8px;
+  padding: 0 4px;
   color: @uiu_text_muted;
   background-color: @uiu_surface_chrome;
-}
-
-#window,
-#workspaces {
-  margin: 0 4px 0 0;
 }
 
 #clock {
