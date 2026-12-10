@@ -1,0 +1,8 @@
+/* Тема uiu (github.com/iwwwanow/uiu): style.css целиком генерируется в uiu
+   (themes/swaync/style.css) — цвета, углы, шрифт. Здесь только импорт, как у
+   waybar: hex в dotfiles не пишем.
+   Путь относительный: GTK считает его от ~/.config/swaync/ (там, где лежит
+   симлинк stow), а не от файла в dotfiles.
+   Без uiu GTK ругается на импорт, дальше работает встроенный стиль swaync.
+   Ставит uiu bootstrap dotfiles, шаг 12. */
+@import url("../../.local/share/uiu/swaync/style.css");

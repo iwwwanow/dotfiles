@@ -7,7 +7,7 @@
 
 		"modules-center": ["clock"],
 
-    "modules-right": [ "tray", "group/system", "battery", "custom/language", "custom/quick-actions" ],
+    "modules-right": [ "tray", "custom/notification", "group/system", "battery", "custom/language", "custom/quick-actions" ],
 
     // group/system — только индикаторы состояния. tray, battery и язык стоят
     // отдельными модулями верхнего уровня (см. planning п. 55).
