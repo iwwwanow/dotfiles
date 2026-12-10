@@ -81,6 +81,9 @@ case "$id" in
     "layout: stacking")
         swaymsg layout stacking
         ;;
+    "scratchpad: zellij")
+        ~/.local/bin/zellij-floating
+        ;;
     "network: vpn")
         xdg-open http://127.0.0.1:9090/ui
         ;;
