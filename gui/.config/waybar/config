@@ -39,9 +39,11 @@
     },
 
     // Workspaces without numbers: seven slots, always drawn (planning item 59).
-    // One glyph for every state — filled square U+2B1B; состояние читается
-    // только цветом из style.css. "empty" (no windows) has no icon key in
-    // waybar 0.16 — it only gets the CSS class of the same name.
+    // One glyph for every state — filled square U+2B1B (bigger than 25FB/25FC).
+    // VS15 (U+FE0E) forces the text presentation: without it the glyph comes
+    // from the emoji font and ignores CSS color. Состояние читается только
+    // цветом из style.css. "empty" (no windows) has no icon key in waybar 0.16
+    // — it only gets the CSS class of the same name.
     "sway/workspaces": {
         "format": "{icon}",
         "format-icons": {

@@ -50,8 +50,9 @@ button {
 }
 
 /* Квадраты воркспейсов — заливка, не обводка; статус читается только цветом
-   (форма одна, глиф ⬛ задан в config). Роли uiu по возрастанию контраста:
-   пустой — почти невидимый, с окнами — серый, активный — темнее, urgent — чёрный. */
+   (форма одна, глиф — U+2B1B с VS15, см. config). Роли uiu по возрастанию
+   контраста: пустой — самый бледный, с окнами — чуть темнее, активный —
+   ещё темнее, urgent — чёрный. */
 #workspaces button {
   padding: 0 2px;
   color: @uiu_text_disabled;
@@ -62,7 +63,7 @@ button {
 }
 
 #workspaces button:hover {
-  color: @uiu_text_muted;
+  color: @uiu_text;
 }
 
 #workspaces button.focused {
