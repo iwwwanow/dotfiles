@@ -5,6 +5,8 @@
 # (relocates only the focused container), this relocates every window on both
 # workspaces, so the two workspaces effectively swap places.
 
+. "$(dirname "$0")/_workspaces.sh"
+
 get_leaves() {
     local ws=$1
     swaymsg -t get_tree | jq -r --argjson ws "$ws" '
@@ -17,11 +19,7 @@ get_leaves() {
 }
 
 current_workspace=$(swaymsg -t get_workspaces | jq '.[] | select(.focused == true) | .num')
-new_workspace=$((current_workspace - 1))
-
-if [ "$new_workspace" -lt 1 ]; then
-    new_workspace=1
-fi
+new_workspace=$(ws_clamp "$((current_workspace - 1))")
 
 if [ "$new_workspace" -eq "$current_workspace" ]; then
     exit 0
