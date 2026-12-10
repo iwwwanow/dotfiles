@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "height": 24,
-    "spacing": 4, // Gaps between modules (4px)
+    "spacing": 8, // Gaps between modules and groups (8px); 4px inside group/system
 
     "modules-left": ["custom/pomodoro", "custom/wf-recorder", "sway/workspaces", "sway/mode", "sway/window"],
 
