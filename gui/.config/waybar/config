@@ -31,6 +31,24 @@
         // "tooltip-format": "{calendar}",
     },
 
+    // Workspaces without numbers: seven slots, always drawn (planning item 59).
+    // Glyphs — U+25FB/25FC geometric squares; "!" is sway's urgent flag, which
+    // for Wayland clients comes from a denied xdg-activation request.
+    // "empty" (no windows) has no icon key in waybar 0.16 — it only gets the
+    // CSS class of the same name in style.css.
+    "sway/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "default": "◻",
+            "focused": "◼",
+            "urgent": "!",
+        },
+        "persistent-workspaces": {
+            "1": [], "2": [], "3": [], "4": [],
+            "5": [], "6": [], "7": [],
+        },
+    },
+
     "backlight": {
         "format": "BL:{percent}%",
     },
