@@ -24,7 +24,7 @@
   "control-center-height": -1,
   "keyboard-shortcuts": true,
   "notification-grouping": true,
-  "image-visibility": "when-available",
+  "image-visibility": "never",
   "transition-time": 0,
   "hide-on-clear": false,
   "hide-on-action": true,
