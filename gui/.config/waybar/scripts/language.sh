@@ -15,7 +15,17 @@ emit() {
     name=$(active)
     [ -n "$name" ] || return 0
     short=$(sed -n 's/.*(\(.*\))/\1/p' <<<"$name")
-    [ -n "$short" ] || short=$name
+    if [ -z "$short" ]; then
+        # У некоторых раскладок в описании нет кода в скобках («Russian»).
+        case $name in
+            Russian) short=RU ;;
+            Ukrainian) short=UA ;;
+            Belarusian) short=BY ;;
+            German) short=DE ;;
+            French) short=FR ;;
+            *) short=${name:0:3} ;;
+        esac
+    fi
     cls=$(tr '[:upper:]' '[:lower:]' <<<"$short")
     short=$(tr '[:lower:]' '[:upper:]' <<<"$short")
     printf '{"text":"%s","class":"%s","tooltip":"%s"}\n' "$short" "$cls" "$name"
