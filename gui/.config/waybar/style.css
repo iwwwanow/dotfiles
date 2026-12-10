@@ -208,7 +208,7 @@ button {
 }
 #custom-notification.dnd-notification,
 #custom-notification.dnd-none {
-  color: @uiu_state_warning;
+  color: @uiu_ansi_bright_red;
 }
 
 /* Трей: сами иконки — картинки из SNI, цвет их не меняет; passive-иконки
