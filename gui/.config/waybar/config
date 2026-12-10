@@ -130,7 +130,7 @@
             "inherited-notification": "󰂚",
             "inherited-none": "󰂜"
         },
-        "tooltip": false,
+        "tooltip": true,
         "on-click": "swaync-client -t -sw",
         "on-click-right": "swaync-client -d -sw"
     },
