@@ -45,9 +45,9 @@
     "sway/workspaces": {
         "format": "{icon}",
         "format-icons": {
-            "default": "■",
-            "focused": "■",
-            "urgent": "■",
+            "default": "\u2B1B\uFE0E",
+            "focused": "\u2B1B\uFE0E",
+            "urgent": "\u2B1B\uFE0E",
         },
         "persistent-workspaces": {
             "1": [], "2": [], "3": [], "4": [],
