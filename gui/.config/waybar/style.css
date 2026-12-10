@@ -98,6 +98,19 @@ button {
   color: @uiu_text_strong;
 }
 
+/* group/system: своего spacing у группы нет (waybar ставит 0), поэтому те же
+   4px, что и bar.spacing, даются полями по 2px; у крайних — убраны, чтобы
+   группа не расползалась на 4px шире. */
+#system > * {
+  margin: 0 2px;
+}
+#system > *:first-child {
+  margin-left: 0;
+}
+#system > *:last-child {
+  margin-right: 0;
+}
+
 #custom-timew {
   margin: 0;
 }
