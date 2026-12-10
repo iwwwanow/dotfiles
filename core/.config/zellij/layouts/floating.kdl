@@ -1,0 +1,29 @@
+// Zellij session `floating` — the scratchpad window on `$mod+f` (planning п. 57).
+// The layout only applies when the session is created; afterwards the session is
+// attached/resurrected with its serialized tabs, so edits here need
+// `zellij kill-session floating && zellij delete-session floating`.
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+        pane size=1 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+    // Notes tab. Paths go through `sh` because the layout KDL does not expand
+    // ~ or $HOME, and the absolute home differs only in theory, not in practice.
+    tab name="scratchpad" focus=true {
+        pane command="sh" {
+            args "-c" "exec nvim \"$HOME/Projects/iwwwanow_notes/inbox/scratchpad.md\""
+        }
+    }
+    // Quick commands. Same shell expansion; `cd` also covers sessions started
+    // from a cwd other than $HOME (login, another project).
+    tab name="tmp" {
+        pane command="sh" {
+            args "-c" "cd \"$HOME\" && exec \"${SHELL:-/bin/zsh}\""
+        }
+    }
+}
