@@ -49,10 +49,9 @@ button {
   box-shadow: none;
 }
 
-/* Квадраты воркспейсов — заливка, не обводка; статус читается только цветом
-   (форма одна, глиф — U+2B1B с VS15, см. config). Пустой и занятый — самый
-   бледный серый темы, активный — акцент uiu (синий), urgent — жёлтый
-   state-warning, как у батареи. */
+/* Квадраты воркспейсов — заливка, не обводка; статус читается только
+   контрастом серого (форма одна, глиф — U+2B1B с VS15, см. config):
+   пустой и занятый — #cecece, активный — #7a7a7a, urgent — #000000. */
 #workspaces button {
   padding: 0 2px;
   color: @uiu_marker_whitespace;
@@ -63,12 +62,12 @@ button {
 }
 
 #workspaces button.focused {
-  color: @uiu_accent_interactive;
+  color: @uiu_text_faint;
 }
 
-/* urgent — тот же жёлтый, что у батареи в warning (state-warning) */
+/* urgent — чёрный; активный сидит между ним и бледным inactive, ближе к inactive */
 #workspaces button.urgent {
-  color: @uiu_state_warning;
+  color: @uiu_text_strong;
 }
 
 /* Отступы задаются только паддингами модулей 0 6px + bar.spacing:
@@ -120,6 +119,12 @@ button {
 #battery.charging {
   color: @uiu_state_added;
   /* was: @uiu_ansi_bright_green (too bright, reverted) */
+}
+/* Адаптер подключён, но заряд остановлен порогом (charge_control_end_threshold,
+   у ноута 80%): sysfs отдаёт «Not charging», класс not-charging. Без этого
+   правила зелёный пропадал ровно в тот момент, когда зарядка доходит до порога. */
+#battery.not-charging {
+  color: @uiu_state_added;
 }
 #battery.full.charging {
   color: @uiu_state_added;
