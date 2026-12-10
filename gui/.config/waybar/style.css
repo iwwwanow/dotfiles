@@ -182,8 +182,11 @@ button {
   background-color: @uiu_surface_chrome;
 }
 
+/* Капс для раскладки: text-transform GTK не знает (ошибка в CSS при
+   парсинге), поэтому small-caps — «us» превращается в малые прописные. */
 #language {
   color: @uiu_text_faint;
+  font-variant: small-caps;
 }
 #language.ru {
   color: @uiu_text_strong;
@@ -198,5 +201,3 @@ button {
 #tray > .needs-attention {
   -gtk-icon-effect: highlight;
 }
-
-#language { font-variant: small-caps; }
