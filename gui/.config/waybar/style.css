@@ -210,5 +210,5 @@ button {
   -gtk-icon-effect: highlight;
 }
 
-#custom-cpu-ram { background: #ff0000; }
-#system { padding: 0 24px; }
+#system label { color: #ff0000; }
+.system label { color: #00ff00; }
