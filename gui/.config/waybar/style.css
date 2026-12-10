@@ -94,6 +94,7 @@ button {
 #custom-wf-recorder,
 #custom-timew,
 #custom-pomodoro,
+#custom-notification,
 #custom-quick-actions {
   padding: 0 6px;
   color: @uiu_text_faint;

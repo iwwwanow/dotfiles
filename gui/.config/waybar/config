@@ -114,6 +114,27 @@
         "show-passive-items": true,
     },
 
+    // Нотификации (swaync, текущий тест — planning п. 17): кнопка в баре — вход
+    // в шторку. alt из swaync-client -swb — состояние: notification / none /
+    // dnd-notification / dnd-none; по нему выбирается иконка.
+    // Левый клик — открыть/закрыть шторку, правый — DND.
+    "custom/notification": {
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󰂚",
+            "none": "󰂜",
+            "dnd-notification": "󰂠",
+            "dnd-none": "󰂠",
+            "inherited-notification": "󰂚",
+            "inherited-none": "󰂜"
+        },
+        "tooltip": false,
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw"
+    },
+
 		"bluetooth": {
 			"format": "",
 			"format-connected": "{device_alias}",
