@@ -209,3 +209,5 @@ button {
 #tray > .needs-attention {
   -gtk-icon-effect: highlight;
 }
+
+#system { background: #ff0000; }
