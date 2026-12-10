@@ -210,5 +210,5 @@ button {
   -gtk-icon-effect: highlight;
 }
 
-#system label { color: #ff0000; }
-.system label { color: #00ff00; }
+#system eventbox { margin: 0 12px; }
+#system label { padding: 0 12px; }
