@@ -54,6 +54,13 @@ button {
   color: @uiu_text_faint;
 }
 
+/* Занятость воркспейса читается только контрастом — форма у всех одна (□),
+   отдельного символа для «пусто» waybar не умеет (см. config, п. 59).
+   Empty объявлен до :hover/.focused, чтобы фокус оставался сильным. */
+#workspaces button.empty {
+  color: @uiu_text_disabled;
+}
+
 #workspaces button:hover {
   color: @uiu_text_strong;
   background: @uiu_surface_chrome_hover;
