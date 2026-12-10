@@ -43,9 +43,9 @@ fi
 [[ $layout_now == stacking ]] && stacking_state=" · current" || stacking_state=""
 
 choice=$(printf '%s\n' \
-    "window: close" \
     "window: fullscreen${win_full}" \
     "window: float${win_float}" \
+    "window: close" \
     "layout: tabbed${tabbed_state}" \
     "layout: stacking${stacking_state}" \
     "network: vpn${vpn_state}" \
