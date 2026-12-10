@@ -199,7 +199,7 @@ button {
 }
 
 /* Нотификации (swaync): класс от swaync-client -swb — состояние, не число
-   уведомлений. Есть непрочитанные — strong, пусто — faint, DND — warning. */
+   уведомлений. Есть непрочитанные — strong, пусто — faint, DND — bright red. */
 #custom-notification.notification {
   color: @uiu_text_strong;
 }
