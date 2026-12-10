@@ -20,7 +20,7 @@
    неактивное — faint, состояния — цветами состояний */
 window#waybar {
   background-color: @uiu_surface_chrome;
-  color: @uiu_text_muted;
+  color: @uiu_text_faint;
 }
 
 /* tooltip — overlay, с рамкой как у плавающих окон nvim.
@@ -67,7 +67,7 @@ button {
 }
 
 #workspaces button.focused {
-  color: @uiu_text_muted;
+  color: @uiu_text_faint;
 }
 
 #workspaces button.urgent {
@@ -95,7 +95,7 @@ button {
 #custom-pomodoro,
 #custom-quick-actions {
   padding: 0 6px;
-  color: @uiu_text_muted;
+  color: @uiu_text_faint;
   background-color: @uiu_surface_chrome;
 }
 
