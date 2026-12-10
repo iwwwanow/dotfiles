@@ -11,7 +11,7 @@
 #   (none)     toggle: no window -> create and show, hidden -> show, shown -> hide
 #   --attach   create or attach the `floating` session; runs inside the Ghostty
 #              window this script spawns
-#   --create   spawn the window without showing it (sway `exec` at login)
+#   --create   spawn the window hidden and sized, no toggle (sway `exec` at login)
 #
 # `zellij attach` has no --layout, hence the create/attach split: the layout is
 # only used when the session does not exist yet.
@@ -21,6 +21,8 @@ set -uo pipefail
 APP_ID="app.tui.zellij-floating"
 SESSION="floating"
 LAYOUT="floating"
+# Same 66 % the app.tui.popup windows use (planning п. 57).
+SIZE_PPT=66
 
 # $0 may still carry the ~ sway puts into `exec` lines.
 SELF=$0
@@ -45,14 +47,11 @@ zellij_attach() {
     exec zellij -s "$SESSION" -n "$LAYOUT"
 }
 
-# Ghostty keeps this class as the Wayland app_id (and as wm_class under GNOME);
+# Ghostty keeps this class as the Wayland app_id (and as wm_class under GNOME).
 # CLI arguments always start a separate process, decorations stay off (config).
+# No setsid: the tested-in-place launch is a plain background child.
 spawn_window() {
-    if command -v setsid >/dev/null; then
-        setsid ghostty --class="$APP_ID" -e "$SELF" --attach >/dev/null 2>&1 &
-    else
-        ghostty --class="$APP_ID" -e "$SELF" --attach >/dev/null 2>&1 &
-    fi
+    ghostty --class="$APP_ID" -e "$SELF" --attach >/dev/null 2>&1 &
 }
 
 # echoes one of absent | hidden | shown
@@ -68,19 +67,36 @@ window_state() {
     esac
 }
 
+wait_for_window() {
+    local i
+    for i in {1..50}; do
+        [[ $(window_state) != absent ]] && return 0
+        sleep 0.1
+    done
+    return 1
+}
+
+# A hidden scratchpad container cannot be resized in ppt ("Cannot resize a
+# hidden scratchpad container by ppt"), so the 66 % is computed from the
+# focused workspace and applied in pixels. Centring also works while hidden.
+fit_window() {
+    local size width height
+    size=$(swaymsg -t get_workspaces 2>/dev/null |
+        jq -r '.[] | select(.focused) | .rect | "\(.width) \(.height)"')
+    read -r width height <<<"$size"
+    [[ ${width:-0} -gt 0 && ${height:-0} -gt 0 ]] || return 0
+    swaymsg "[app_id=\"$APP_ID\"] resize set width $((width * SIZE_PPT / 100)) height $((height * SIZE_PPT / 100))" >/dev/null
+    swaymsg "[app_id=\"$APP_ID\"] move position center" >/dev/null
+}
+
 sway_toggle() {
-    local state i
+    local state
     state=$(window_state)
     if [[ $state == absent ]]; then
         spawn_window
-        # for_window has already moved the new window to the scratchpad by the
-        # time it appears in the tree, so the first press also "shows" it once.
-        for i in {1..50}; do
-            sleep 0.1
-            state=$(window_state)
-            [[ $state == absent ]] || break
-        done
-        [[ $state == absent ]] && die "zellij-floating: window did not appear"
+        wait_for_window || die "zellij-floating: window did not appear"
+        fit_window
+        state=hidden
     fi
     if [[ $state == hidden ]]; then
         swaymsg "[app_id=\"$APP_ID\"] scratchpad show"
@@ -94,7 +110,11 @@ sway_toggle() {
 case "${1:-}" in
     --attach) zellij_attach ;;
     --create)
-        [[ $(window_state) == absent ]] && spawn_window
+        if [[ $(window_state) == absent ]]; then
+            spawn_window
+            wait_for_window || die "zellij-floating: window did not appear"
+            fit_window
+        fi
         exit 0
         ;;
     "") ;;
