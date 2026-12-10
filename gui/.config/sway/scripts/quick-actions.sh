@@ -1,5 +1,9 @@
 #!/bin/bash
-# F12 quick-actions menu (tofi): VPN/Tailscale status + shortcuts to remote/TUI tools.
+# Quick-actions menu (tofi), opened by F12 and the waybar `...` button.
+#
+# Entry IDs follow `scope: short action title`; the runtime state is appended after
+# " · " and is not part of the ID — matching below strips it first. Known scopes:
+# window, layout, workspace, scratchpad, app, network, audio, display, bluetooth, system.
 #
 # VPN — mihomo systemd service (infra role mihomo): the entry shows whether it runs and
 # which server the PROXY group uses; click opens the web panel (switch servers there).
@@ -9,56 +13,98 @@
 
 if systemctl is-active --quiet mihomo; then
     vpn_now=$(curl -s -m 1 http://127.0.0.1:9090/proxies/PROXY | jq -r '.now // empty')
-    vpn_status="VPN  ON${vpn_now:+ · $vpn_now}"
+    vpn_state=" · on${vpn_now:+ ${vpn_now,,}}"
 else
-    vpn_status="VPN  OFF"
+    vpn_state=" · off"
 fi
-ts_status=$(tailscale status --json 2>/dev/null | jq -r 'if .BackendState == "Running" then "Tailscale  UP" else "Tailscale  OFF" end')
+if tailscale status --json 2>/dev/null | jq -e '.BackendState == "Running"' >/dev/null; then
+    ts_state=" · up"
+else
+    ts_state=" · off"
+fi
 
-port=$(pactl list sinks | grep -q "Active Port: analog-output-headphones" && echo "Headphones" || echo "Speakers")
+port=$(pactl list sinks | grep -q "Active Port: analog-output-headphones" && echo "headphones" || echo "speakers")
 
-choice=$(printf "%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n" \
-    "Desktop → SSH + Zellij" \
-    "$vpn_status — panel" \
-    "$ts_status — toggle" \
-    "Audio → wiremix" \
-    "Output: $port — toggle" \
-    "Display → wdisplays" \
-    "Bluetooth → bluetui" \
-    "Reset focus → ghostty paste (stale clipboard)" \
-    "Log out → sddm login screen (pick sway/GNOME)" \
+# Focused window state (one tree query): float, fullscreen and the active layout.
+tree=$(swaymsg -t get_tree)
+focused_id=$(jq -r '.. | objects | select(.focused? == true) | select(.pid? != null) | .id' <<<"$tree" | head -n1)
+win_float=""
+win_full=""
+layout_now=""
+if [[ -n $focused_id ]]; then
+    focused=$(jq -c --argjson id "$focused_id" '.. | objects | select(.id? == $id)' <<<"$tree" | head -n1)
+    parent=$(jq -c --argjson id "$focused_id" \
+        '[.. | objects | select((((.nodes // []) + (.floating_nodes // [])) | map(.id)) | index($id))] | first' <<<"$tree")
+    [[ $(jq -r '.fullscreen_mode // 0' <<<"$focused") != 0 ]] && win_full=" · on" || win_full=" · off"
+    [[ $(jq -r '.type' <<<"$parent") == floating_con ]] && win_float=" · floating" || win_float=" · tiled"
+    layout_now=$(jq -r '.layout // "none"' <<<"$parent")
+fi
+[[ $layout_now == tabbed ]] && tabbed_state=" · current" || tabbed_state=""
+[[ $layout_now == stacking ]] && stacking_state=" · current" || stacking_state=""
+
+choice=$(printf '%s\n' \
+    "window: close" \
+    "window: fullscreen${win_full}" \
+    "window: float${win_float}" \
+    "layout: tabbed${tabbed_state}" \
+    "layout: stacking${stacking_state}" \
+    "network: vpn${vpn_state}" \
+    "network: tailscale${ts_state}" \
+    "network: ssh desktop" \
+    "audio: mixer" \
+    "audio: output · ${port}" \
+    "display: arrange" \
+    "bluetooth: manage" \
+    "system: reset focus" \
+    "system: log out" \
     | tofi)
 
-case "$choice" in
-    "Desktop"*)
-        ghostty --class=app.tui.popup -e zsh -ic desktop
+id=${choice%% · *}
+case "$id" in
+    "window: close")
+        swaymsg kill
         ;;
-    "VPN"*)
+    "window: fullscreen")
+        swaymsg fullscreen toggle
+        ;;
+    "window: float")
+        swaymsg floating toggle
+        ;;
+    "layout: tabbed")
+        swaymsg layout tabbed
+        ;;
+    "layout: stacking")
+        swaymsg layout stacking
+        ;;
+    "network: vpn")
         xdg-open http://127.0.0.1:9090/ui
         ;;
-    "Tailscale"*)
-        if [[ "$ts_status" == *UP* ]]; then
+    "network: tailscale")
+        if [[ "$ts_state" == *up ]]; then
             ghostty --class=app.tui.popup -e sudo tailscale down
         else
             ghostty --class=app.tui.popup -e sudo tailscale up
         fi
         ;;
-    "Audio"*)
+    "network: ssh desktop")
+        ghostty --class=app.tui.popup -e zsh -ic desktop
+        ;;
+    "audio: mixer")
         ghostty --class=app.tui.popup -e wiremix
         ;;
-    "Output"*)
+    "audio: output")
         ~/.config/sway/scripts/audio-port-toggle.sh
         ;;
-    "Display"*)
+    "display: arrange")
         wdisplays
         ;;
-    "Bluetooth"*)
+    "bluetooth: manage")
         ghostty --class=app.tui.popup -e bluetui
         ;;
-    "Reset focus"*)
+    "system: reset focus")
         ~/.config/sway/scripts/focus-reset.sh
         ;;
-    "Log out"*)
+    "system: log out")
         ~/.config/sway/scripts/logout.sh
         ;;
 esac
