@@ -81,7 +81,7 @@ button {
 #backlight,
 #battery,
 #clock,
-#language,
+#custom-language,
 #tray,
 #window,
 #workspaces,
@@ -182,13 +182,11 @@ button {
   background-color: @uiu_surface_chrome;
 }
 
-/* Капс для раскладки: text-transform GTK не знает (ошибка в CSS при
-   парсинге), поэтому small-caps — «us» превращается в малые прописные. */
-#language {
+/* Раскладка: текст капсом даёт scripts/language.sh, класс — код раскладки. */
+#custom-language {
   color: @uiu_text_faint;
-  font-variant: small-caps;
 }
-#language.ru {
+#custom-language.ru {
   color: @uiu_text_strong;
 }
 
