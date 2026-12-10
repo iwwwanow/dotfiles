@@ -3,7 +3,7 @@
     "height": 24,
     "spacing": 12, // 6+12+6 = 24px между модулями бара, внутри group/system — 12px
 
-    "modules-left": ["custom/pomodoro", "custom/wf-recorder", "sway/workspaces", "sway/mode", "sway/window"],
+    "modules-left": ["custom/pomodoro", "custom/wf-recorder", "sway/workspaces", "sway/mode"],
 
 		"modules-center": ["clock"],
 
