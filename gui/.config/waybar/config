@@ -1,19 +1,19 @@
 {
     "layer": "top",
     "height": 24,
-    "spacing": 8, // Отступы между модулями бара: 4+8+4 = 16px, внутри group/system — 8px
+    "spacing": 16, // 8+16+8 = 32px между модулями бара, внутри group/system — 16px
 
     "modules-left": ["custom/pomodoro", "custom/wf-recorder", "sway/workspaces", "sway/mode", "sway/window"],
 
 		"modules-center": ["clock"],
 
-    "modules-right": [ "group/system", "battery", "custom/quick-actions" ],
+    "modules-right": [ "tray", "group/system", "battery", "sway/language", "custom/quick-actions" ],
 
-    // Правая часть бара — один блок «system»: модули внутри группы стоят без
-    // bar.spacing, порядок задаётся здесь. Трей — крайним слева (planning п. 55).
+    // group/system — только индикаторы состояния. tray, battery и язык стоят
+    // отдельными модулями верхнего уровня (см. planning п. 55).
     "group/system": {
         "orientation": "horizontal",
-        "modules": ["tray", "backlight", "custom/cpu-ram", "pulseaudio#vol", "pulseaudio#mic", "bluetooth", "network", "sway/language"],
+        "modules": ["backlight", "custom/cpu-ram", "pulseaudio#vol", "pulseaudio#mic", "bluetooth", "network"],
     },
 
 		"custom/pomodoro": {
