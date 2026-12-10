@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "height": 24,
-    "spacing": 8, // 8+8+8 = 24px между модулями бара, внутри group/system — 16px
+    "spacing": 12, // 6+12+6 = 24px между модулями бара, внутри group/system — 12px
 
     "modules-left": ["custom/pomodoro", "custom/wf-recorder", "sway/workspaces", "sway/mode", "sway/window"],
 

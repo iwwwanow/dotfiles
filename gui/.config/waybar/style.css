@@ -71,9 +71,9 @@ button {
   background-color: @uiu_surface_chrome_hover;
 }
 
-/* Отступы задаются только паддингами модулей 0 8px + bar.spacing:
-   внутри group/system spacing 0 → 8+8 = 16px, между модулями верхнего уровня
-   8 + 16 + 8 = 32px. Своего spacing у группы нет, GTK-селектор `#system > *`
+/* Отступы задаются только паддингами модулей 0 6px + bar.spacing:
+   внутри group/system spacing 0 → 6+6 = 12px, между модулями верхнего уровня
+   6 + 12 + 6 = 24px. Своего spacing у группы нет, GTK-селектор `#system > *`
    не матчится — поэтому паддинги, а не margin. */
 #pulseaudio,
 #network,
@@ -91,7 +91,7 @@ button {
 #custom-timew,
 #custom-pomodoro,
 #custom-quick-actions {
-  padding: 0 8px;
+  padding: 0 6px;
   color: @uiu_text_muted;
   background-color: @uiu_surface_chrome;
 }
