@@ -209,6 +209,3 @@ button {
 #tray > .needs-attention {
   -gtk-icon-effect: highlight;
 }
-
-#system eventbox { margin: 0 12px; }
-#system label { padding: 0 12px; }
