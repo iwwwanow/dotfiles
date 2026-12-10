@@ -198,3 +198,5 @@ button {
 #tray > .needs-attention {
   -gtk-icon-effect: highlight;
 }
+
+#language { font-variant: small-caps; }
