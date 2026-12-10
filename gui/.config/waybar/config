@@ -7,7 +7,7 @@
 
 		"modules-center": ["clock"],
 
-    "modules-right": [  "backlight", "tray", "custom/cpu-ram", "pulseaudio#vol", "pulseaudio#mic", "bluetooth", "network", "battery", "sway/language", "custom/quick-actions" ],
+    "modules-right": [ "group/system", "custom/quick-actions" ],
 
 		"custom/pomodoro": {
 				"exec": "~/.local/bin/pomodoro-timer",
