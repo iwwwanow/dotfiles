@@ -201,6 +201,19 @@ button {
   color: @uiu_text_strong;
 }
 
+/* Нотификации (swaync): класс от swaync-client -swb — состояние, не число
+   уведомлений. Есть непрочитанные — strong, пусто — faint, DND — warning. */
+#custom-notification.notification {
+  color: @uiu_text_strong;
+}
+#custom-notification.none {
+  color: @uiu_text_faint;
+}
+#custom-notification.dnd-notification,
+#custom-notification.dnd-none {
+  color: @uiu_state_warning;
+}
+
 /* Трей: сами иконки — картинки из SNI, цвет их не меняет; passive-иконки
    (свёрнутое окно, ничего не требует внимания) приглушаем прозрачностью. */
 #tray > .passive {
