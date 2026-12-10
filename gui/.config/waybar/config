@@ -90,6 +90,16 @@
 			"on-click": "ghostty --class=app.tui.popup -e impala",
     },
 
+    // Трей — StatusNotifierItem (Telegram и т.п.), к демону нотификаций не
+    // относится. Модуль в waybar помечен beta. Иконки — картинками из SNI,
+    // поэтому CSS красит только подложку, сами иконки — нет.
+    "tray": {
+        "icon-size": 16,
+        "spacing": 6,
+        "tooltip": false,
+        "show-passive-items": true,
+    },
+
 		"bluetooth": {
 			"format": "",
 			"format-connected": "{device_alias}",

@@ -78,6 +78,7 @@ button {
 #battery,
 #clock,
 #language,
+#tray,
 #custom-cpu-ram,
 #custom-wf-recorder,
 #custom-timew,
@@ -184,4 +185,14 @@ button {
 }
 #language.ru {
   color: @uiu_text_strong;
+}
+
+/* Трей: сами иконки — картинки из SNI, цвет их не меняет; passive-иконки
+   (свёрнутое окно, ничего не требует внимания) приглушаем прозрачностью. */
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
 }

@@ -9,6 +9,7 @@
 }
 
 #workspaces button,
-label.module {
+label.module,
+#tray {
   padding: 0 6px;
 }
