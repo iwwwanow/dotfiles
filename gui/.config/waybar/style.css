@@ -121,9 +121,9 @@ button {
   /* was: @uiu_ansi_bright_green (too bright, reverted) */
 }
 /* Адаптер подключён, но заряд остановлен порогом (charge_control_end_threshold,
-   у ноута 80%): sysfs отдаёт «Not charging», класс not-charging. Без этого
-   правила зелёный пропадал ровно в тот момент, когда зарядка доходит до порога. */
-#battery.not-charging {
+   у ноута 80%): waybar превращает sysfs-«Not charging» в Plugged, поэтому без
+   этого правила зелёный пропадал ровно на пороге. */
+#battery.plugged {
   color: @uiu_state_added;
 }
 #battery.full.charging {
