@@ -13,3 +13,14 @@ label.module,
 #tray {
   padding: 0 6px;
 }
+
+/* group/system — без своего spacing, те же 4px полями по 2px */
+#system > * {
+  margin: 0 2px;
+}
+#system > *:first-child {
+  margin-left: 0;
+}
+#system > *:last-child {
+  margin-right: 0;
+}
