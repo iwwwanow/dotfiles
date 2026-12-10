@@ -66,13 +66,14 @@ button {
   color: @uiu_text_faint;
 }
 
-/* urgent — та же инверсия, что у вкладки в sway: светлый квадрат на тёмной
-   плашке. Плашка той же высоты, что и бар; паддинги не меняем, иначе соседние
+/* urgent — та же инверсия, что у вкладки в sway, тоже серым по серому:
+   светло-серый квадрат @uiu_border_subtle на плашке @uiu_border_strong.
+   Плашка той же высоты, что и бар; паддинги не меняем, иначе соседние
    квадраты сдвинутся. Класс ставится на воркспейс с флагом urgency и снимается,
    когда на него переходят, поэтому тёмная плашка всегда временная. */
 #workspaces button.urgent {
-  color: @uiu_surface_base;
-  background-color: @uiu_text;
+  color: @uiu_border_subtle;
+  background-color: @uiu_border_strong;
 }
 
 /* Отступы задаются только паддингами модулей 0 6px + bar.spacing:
