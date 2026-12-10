@@ -44,6 +44,12 @@
 				"return-type": "json",
 		},
 
+		"custom/quick-actions": {
+				"exec": "printf '...'",
+				"on-click": "~/.config/sway/scripts/quick-actions.sh",
+				"tooltip": false,
+		},
+
     "battery": {
         "states": {
 						"full": 100,

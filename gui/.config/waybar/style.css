@@ -74,7 +74,8 @@ button {
 #custom-cpu-ram,
 #custom-wf-recorder,
 #custom-timew,
-#custom-pomodoro {
+#custom-pomodoro,
+#custom-quick-actions {
   padding: 0 6px;
   color: @uiu_text_muted;
   background-color: @uiu_surface_chrome;
