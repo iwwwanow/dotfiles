@@ -51,7 +51,8 @@ button {
 
 /* Квадраты воркспейсов — заливка, не обводка; статус читается только цветом
    (форма одна, глиф — U+2B1B с VS15, см. config). Пустой и занятый — самый
-   бледный серый темы, активный — двумя тонами темнее, urgent — чёрный. */
+   бледный серый темы, активный — акцент uiu (синий), urgent — жёлтый
+   state-warning, как у батареи. */
 #workspaces button {
   padding: 0 2px;
   color: @uiu_marker_whitespace;
@@ -62,11 +63,12 @@ button {
 }
 
 #workspaces button.focused {
-  color: @uiu_text_disabled;
+  color: @uiu_accent_interactive;
 }
 
+/* urgent — тот же жёлтый, что у батареи в warning (state-warning) */
 #workspaces button.urgent {
-  color: @uiu_text_strong;
+  color: @uiu_state_warning;
 }
 
 /* Отступы задаются только паддингами модулей 0 6px + bar.spacing:
