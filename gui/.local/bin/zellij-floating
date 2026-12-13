@@ -38,6 +38,14 @@ die() {
     exit 1
 }
 
+# zellij resurrects a serialized nvim pane as `pane edit=<file>` and spawns
+# `$EDITOR <file>` for it. The window is started from sway `sddm` env, not from
+# an interactive shell, so .zshrc's EDITOR never reaches it: with an empty
+# editor zellij's pane command fails to exec and the whole client dies right
+# after attach (`$mod+f` only flashes a window). nvim is in /usr/bin, which is
+# in the session PATH, so the plain name is enough.
+export EDITOR="${EDITOR:-nvim}" VISUAL="${VISUAL:-nvim}"
+
 # A killed session (logout) stays in `zellij list-sessions` as EXITED and
 # `-s ... -n ...` refuses to create over it, so attach is the resurrect path.
 zellij_attach() {
