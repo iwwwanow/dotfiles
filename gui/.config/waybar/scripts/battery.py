@@ -5,7 +5,6 @@
 # Подключён на пороге (порог достигнут, зарядка остановлена) — модуль скрыт.
 import glob
 import json
-import os
 
 SUPPLY = "/sys/class/power_supply"
 ICONS = [
@@ -110,8 +109,6 @@ def main():
     else:
         if plugged:
             classes.append("plugged")
-        if scaled_pct >= 99:
-            pass
         index = round_half_up(scaled_pct / 100.0 * (len(ICONS) - 1))
         icon = ICONS[index]
         if scaled_pct <= 5:

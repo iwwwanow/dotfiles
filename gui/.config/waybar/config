@@ -7,7 +7,7 @@
 
 		"modules-center": ["clock"],
 
-    "modules-right": [ "tray", "group/system", "battery", "custom/language", "custom/notification", "custom/quick-actions" ],
+    "modules-right": [ "tray", "group/system", "custom/battery", "custom/language", "custom/notification", "custom/quick-actions" ],
 
     // group/system — только индикаторы состояния. tray, battery и язык стоят
     // отдельными модулями верхнего уровня (см. planning п. 55).
@@ -82,19 +82,14 @@
 				"tooltip": false,
 		},
 
-    "battery": {
-        "states": {
-						"full": 100,
-            "good": 95,
-            "warning": 15,
-            "critical": 5
-        },
-        "format": "{icon} {capacity}%",
-        "format-charging": "\udb80\udc84 {capacity}%",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        "format-full": "",
-        "format-icons": ["\udb80\udc83", "\udb80\udc7a", "\udb80\udc7b", "\udb80\udc7c", "\udb80\udc7d", "\udb80\udc7e", "\udb80\udc7f", "\udb80\udc80", "\udb80\udc81", "\udb80\udc82", "\udb80\udc79"]
+    // Батарея с масштабом до charge_control_end_threshold (у ноута 80%):
+    // в баре шкала 0..100%, на пороге модуль прячется (hide-empty-text).
+    "custom/battery": {
+        "exec": "~/.config/waybar/scripts/battery.py",
+        "interval": 5,
+        "return-type": "json",
+        "hide-empty-text": true,
+        "tooltip": true,
     },
 
     "network": {

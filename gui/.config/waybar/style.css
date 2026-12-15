@@ -84,7 +84,7 @@ button {
 #network,
 #bluetooth,
 #backlight,
-#battery,
+#custom-battery,
 #clock,
 #custom-language,
 #tray,
@@ -121,27 +121,22 @@ button {
   background-color: @uiu_ansi_bright_red;
 }
 
-#battery.charging {
+#custom-battery.charging {
   color: @uiu_state_added;
   /* was: @uiu_ansi_bright_green (too bright, reverted) */
 }
 /* Адаптер подключён, но заряд остановлен порогом (charge_control_end_threshold,
-   у ноута 80%): waybar превращает sysfs-«Not charging» в Plugged, поэтому без
-   этого правила зелёный пропадал ровно на пороге. */
-#battery.plugged {
+   у ноута 80%): на пороге модуль скрыт battery.py, правило — на случай
+   подключённого адаптера без активной зарядки ниже порога. */
+#custom-battery.plugged {
   color: @uiu_state_added;
 }
-#battery.full.charging {
-  color: @uiu_state_added;
-  /* was: @uiu_ansi_bright_green (too bright, reverted) */
-  background-color: @uiu_surface_base;
-}
-#battery.warning:not(.charging) {
+#custom-battery.warning:not(.charging) {
   color: @uiu_state_warning;
   background-color: @uiu_state_warning_bg;
 }
 /* критический заряд — инверсия: белым по красному, чтобы бросалось в глаза */
-#battery.critical:not(.charging) {
+#custom-battery.critical:not(.charging) {
   color: @uiu_text_on_accent;
   background-color: @uiu_ansi_bright_red;
 }
