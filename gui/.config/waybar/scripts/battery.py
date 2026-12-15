@@ -159,7 +159,6 @@ def main():
             classes.append("warning")
 
     total_power = sum(b["power"] for b in bats)
-    total_energy = sum(b["fraction"] * b["weight"] for b in bats)
     forecast = ""
     if status == "Discharging":
         hours = None
