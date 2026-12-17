@@ -102,7 +102,13 @@ desktop() {
 	{
 		desktop-watch &
 		watch_pid=$!
-		ssh "${fwd[@]}" desktop -t "zellij attach --create main 2>/dev/null || zellij"
+		ssh "${fwd[@]}" desktop -t '
+			export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+			export DISPLAY="${DISPLAY:-:0}"
+			export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/1000}"
+			export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/1000/bus}"
+			zellij attach --create main 2>/dev/null || zellij
+		'
 	} always {
 		kill "$watch_pid" 2>/dev/null
 	}
