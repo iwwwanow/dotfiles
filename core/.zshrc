@@ -111,6 +111,11 @@ desktop() {
 			export DISPLAY="${DISPLAY:-:0}"
 			export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/1000}"
 			export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/1000/bus}"
+			if [[ -z "${XAUTHORITY:-}" ]]; then
+				for f in "$XDG_RUNTIME_DIR"/.mutter-Xwaylandauth.*; do
+					[[ -e "$f" ]] && export XAUTHORITY="$f" && break
+				done
+			fi
 			zellij attach --create main 2>/dev/null || zellij
 		'
 	} always {
