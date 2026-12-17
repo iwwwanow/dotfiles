@@ -89,6 +89,10 @@ codex() { SSH_TTY="${SSH_TTY:-$TTY}" command codex "$@" }
 # over Tailscale (http://desktop:PORT) too. The port list is computed by
 # ~/.local/bin/desktop-dev-ports; desktop-watch polls it in the background for
 # the session's lifetime, forwarding anything started *after* connecting.
+# The remote env is for a zellij server created over ssh (e.g. after the desktop reboots):
+# it inherits the ssh tty env, so panes lack WAYLAND_DISPLAY/DISPLAY and GUI clipboard
+# reads in codex/opencode fail. Exporting the desktop's graphical session vars keeps the
+# clipboard reachable. An already running server keeps its old env until restarted.
 desktop() {
 	local fwd=(-L 4200:localhost:4200)
 	local ports
