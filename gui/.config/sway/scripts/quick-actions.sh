@@ -61,6 +61,7 @@ choice=$(printf '%s\n' \
     "display: arrange" \
     "bluetooth: manage" \
     "system: reset focus" \
+    "system: suspend" \
     "system: log out" \
     | tofi)
 
@@ -111,6 +112,9 @@ case "$id" in
         ;;
     "system: reset focus")
         ~/.config/sway/scripts/focus-reset.sh
+        ;;
+    "system: suspend")
+        systemctl suspend
         ;;
     "system: log out")
         ~/.config/sway/scripts/logout.sh

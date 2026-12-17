@@ -76,6 +76,7 @@ alias lzd='lazydocker'
 alias lzg='lazygit'
 alias gb='git -c pager.branch=false branch --sort=-committerdate --format="%(color:yellow)%(refname:short)%(color:reset) %(contents:subject) %(color:green)(%(committerdate:relative))%(color:reset)"'
 alias zj='zellij attach --create main'
+alias zzz='systemctl suspend'
 # codex copies to the native clipboard, and via OSC 52 too only when it sees SSH_TTY/SSH_CONNECTION.
 # Inside zellij a pane inherits the *server's* env: a session started on the desktop itself has
 # WAYLAND_DISPLAY and no SSH_*, so after `ssh desktop` + attach the copy lands in the desktop
